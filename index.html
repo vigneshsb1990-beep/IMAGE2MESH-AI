@@ -2,51 +2,64 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>IMAGE2MESH AI</title>
+<meta name="theme-color" content="#101827"><title>IMAGE2MESH AI</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--line:#26364d;--muted:#9fb0c6;--accent:#65d6c4;--white:#f5f8fc}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#17364a 0,transparent 34%),var(--bg);color:var(--white);font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-header{max-width:1100px;margin:auto;padding:22px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.4px}.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#65d6c4,#5887ff);display:grid;place-items:center;color:#071321;font-size:22px}
-a{color:var(--accent)}.tag{border:1px solid #315b60;border-radius:99px;padding:6px 10px;color:var(--accent);font-size:12px}
-main{max-width:1100px;margin:42px auto;padding:0 20px}.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.05;margin:0 0 12px}.hero p{color:var(--muted);max-width:650px;line-height:1.6;margin:0 0 28px}
-.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:rgba(18,29,46,.94);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}.panel h2{font-size:18px;margin:0 0 16px}
-.drop{border:1.5px dashed #49627d;border-radius:14px;min-height:210px;display:grid;place-items:center;text-align:center;padding:18px;background:#0d1726;cursor:pointer;overflow:hidden}.drop img{max-width:100%;max-height:280px;object-fit:contain;border-radius:10px}.drop strong{display:block;margin-bottom:7px}.drop span{color:var(--muted);font-size:13px}
-input[type=file]{display:none}.controls{display:grid;gap:15px;margin-top:18px}label{font-size:14px;color:#d6e0ed}input[type=range]{width:100%;accent-color:var(--accent)}.rangehead{display:flex;justify-content:space-between;gap:12px}.check{display:flex;align-items:center;gap:10px}.check input{accent-color:var(--accent);width:18px;height:18px}
-button{border:0;border-radius:12px;background:var(--accent);color:#071321;font-weight:800;padding:14px 18px;font-size:15px;width:100%;cursor:pointer}button:disabled{background:#354458;color:#a9b6c5;cursor:not-allowed}
-.preview{min-height:300px;border:1px solid var(--line);border-radius:14px;background:#0a1320;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted)}.preview .cube{font-size:54px;margin-bottom:10px}
-.notice{margin-top:18px;padding:14px;border-radius:12px;background:#172b37;border:1px solid #315b60;color:#ccebe7;font-size:13px;line-height:1.55}
-.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;margin-top:16px}.dot{width:8px;height:8px;border-radius:50%;background:#e0b45c}
-footer{max-width:1100px;margin:30px auto;padding:22px 20px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
-@media(max-width:760px){main{margin:28px auto}.layout{grid-template-columns:1fr}.hero h1{font-size:38px}}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#17364a 0,transparent 34%),var(--bg);color:var(--white);font:16px system-ui,sans-serif;min-height:100vh}
+header,main,footer{max-width:1100px;margin:auto;padding-left:20px;padding-right:20px}header{padding-top:20px;padding-bottom:20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.brand{font-weight:800;letter-spacing:.4px}.tag{border:1px solid #315b60;border-radius:99px;padding:6px 10px;color:var(--accent);font-size:12px}
+main{padding-top:34px}.hero h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 12px}.hero p{color:var(--muted);line-height:1.6;margin:0 0 24px}.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:rgba(18,29,46,.96);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}.panel h2{font-size:18px;margin:0 0 16px}
+.drop{border:1.5px dashed #49627d;border-radius:14px;min-height:190px;display:grid;place-items:center;text-align:center;padding:18px;background:#0d1726;cursor:pointer;overflow:hidden}.drop img{max-width:100%;max-height:260px;object-fit:contain;border-radius:10px}.drop strong{display:block;margin-bottom:7px}.drop span,.muted{color:var(--muted);font-size:13px}input[type=file]{display:none}.controls{display:grid;gap:15px;margin-top:18px}label{font-size:14px;color:#d6e0ed}input[type=range]{width:100%;accent-color:var(--accent)}.rangehead{display:flex;justify-content:space-between}.check{display:flex;align-items:center;gap:10px}.check input{accent-color:var(--accent);width:18px;height:18px}
+button{border:0;border-radius:12px;background:var(--accent);color:#071321;font-weight:800;padding:14px 18px;font-size:15px;width:100%;cursor:pointer}button:disabled{background:#354458;color:#a9b6c5;cursor:not-allowed}input[type=text]{width:100%;background:#0a1320;border:1px solid var(--line);color:white;border-radius:10px;padding:12px;margin-top:7px}
+.preview{min-height:280px;border:1px solid var(--line);border-radius:14px;background:#0a1320;display:grid;place-items:center;text-align:center;padding:16px;color:var(--muted);overflow:hidden}.preview model-viewer{width:100%;height:280px;background:transparent}.status{margin-top:14px;color:var(--muted);font-size:13px;line-height:1.5}.notice{margin-top:14px;padding:12px;border-radius:12px;background:#172b37;border:1px solid #315b60;color:#ccebe7;font-size:13px;line-height:1.5}a{color:var(--accent)}#downloadLink{display:none;margin-top:12px;display:none}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#b8c9dc;font-size:12px}footer{margin-top:28px;padding-top:20px;padding-bottom:24px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}main{padding-top:25px}}
 </style>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js"></script>
 </head>
 <body>
-<header><div class="brand"><div class="logo">◇</div><span>IMAGE2MESH AI</span></div><span class="tag">IMAGE → 3D</span></header>
+<header><div class="brand">◇ IMAGE2MESH AI</div><span class="tag">IMAGE → 3D GLB</span></header>
 <main>
-<section class="hero"><h1>Turn a picture into a<br>3D starting point.</h1><p>Upload a reference image and prepare a GLB workflow for game development. This is the permanent web interface; cloud inference will activate when the GPU backend is connected.</p></section>
+<section class="hero"><h1>Turn a picture into a<br>3D starting point.</h1><p>Upload one clear object or character image. Connect your public Hugging Face Gradio Space to generate a GLB model.</p></section>
 <section class="layout">
 <div class="panel"><h2>1. Reference image</h2>
-<label class="drop" for="imageInput" id="dropArea"><div id="dropHint"><strong>Choose an image</strong><span>JPG, PNG or WEBP · One object works best</span></div><img id="imagePreview" alt="Selected reference preview" hidden></label>
+<label class="drop" for="imageInput"><div id="dropHint"><strong>Choose an image</strong><span>JPG, PNG or WEBP · One object works best</span></div><img id="imagePreview" alt="Reference preview" hidden></label>
 <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp">
 <div class="controls">
-<div><div class="rangehead"><label for="ratio">Foreground ratio</label><span id="ratioValue">0.85</span></div><input id="ratio" type="range" min=".5" max="1" step=".05" value=".85"></div>
-<div><div class="rangehead"><label for="resolution">Mesh resolution</label><span id="resolutionValue">256</span></div><input id="resolution" type="range" min="64" max="320" step="32" value="256"></div>
-<label class="check"><input id="removeBg" type="checkbox" checked> Remove background (backend option)</label>
-<button id="generate" disabled>GPU backend not connected</button>
-</div>
-<div class="status"><span class="dot"></span><span id="statusText">Waiting for Hugging Face GPU backend connection</span></div>
-</div>
-<div class="panel"><h2>2. 3D result</h2><div class="preview"><div><div class="cube">⬡</div><strong>GLB preview will appear here</strong><p>Connect the inference backend to generate and download a 3D model.</p></div></div>
-<div class="notice"><strong>Current stage:</strong> Website interface is available. Image-to-3D generation is not active yet. No image is uploaded to a server by this page.</div></div>
-</section>
-</main>
-<footer>IMAGE2MESH AI · Open-source project · <a href="https://github.com/vigneshsb1990-beep/IMAGE2MESH-AI">GitHub source</a></footer>
-<script>
-const input=document.getElementById('imageInput'),preview=document.getElementById('imagePreview'),hint=document.getElementById('dropHint');
-input.addEventListener('change',()=>{const f=input.files&&input.files[0];if(!f)return;if(!/^image\/(png|jpeg|webp)$/.test(f.type)){alert('Choose a PNG, JPG or WEBP image.');input.value='';return;}preview.src=URL.createObjectURL(f);preview.hidden=false;hint.hidden=true;});
-document.getElementById('ratio').addEventListener('input',e=>document.getElementById('ratioValue').textContent=Number(e.target.value).toFixed(2));
-document.getElementById('resolution').addEventListener('input',e=>document.getElementById('resolutionValue').textContent=e.target.value);
-</script>
-</body></html>
+<div><div class="rangehead"><label for="ratio">Foreground ratio</label><b id="ratioValue">0.85</b></div><input id="ratio" type="range" min=".5" max="1" step=".05" value=".85"></div>
+<div><div class="rangehead"><label for="resolution">Mesh resolution</label><b id="resolutionValue">256</b></div><input id="resolution" type="range" min="64" max="320" step="32" value="256"></div>
+<label class="check"><input id="removeBg" type="checkbox" checked> Remove background</label>
+<label>Hugging Face Space ID
+<input id="spaceId" type="text" placeholder="your-username/image2mesh-ai" autocomplete="off">
+</label>
+<button id="connect">Check GPU backend</button>
+<button id="generate" disabled>Generate 3D mesh</button>
+<div class="status" id="status">Backend not connected. Enter your public Gradio Space ID and check connection.</div>
+</div></div>
+<div class="panel"><h2>2. 3D result</h2>
+<div class="preview" id="preview"><div>⬡<br><strong>3D preview will appear here</strong><p>Connect the backend and generate a model.</p></div></div>
+<a id="downloadLink" download="image2mesh.glb">Download GLB</a>
+<pre id="report"></pre>
+<div class="notice">This frontend calls the public Gradio Space API. Do not put a Hugging Face access token in this public website. The API must be available publicly; private Spaces need a secure server-side proxy.</div>
+</div></section></main>
+<footer>IMAGE2MESH AI · <a href="https://github.com/vigneshsb1990-beep/IMAGE2MESH-AI">GitHub source</a></footer>
+<script type="module">
+import { Client, handle_file } from "https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js";
+const $=id=>document.getElementById(id);
+let selectedFile=null, client=null, space="";
+$("imageInput").addEventListener("change",e=>{selectedFile=e.target.files?.[0]||null;if(!selectedFile)return;if(!/^image\/(png|jpeg|webp)$/.test(selectedFile.type)){alert("Choose PNG, JPG or WEBP.");selectedFile=null;return;}const img=$("imagePreview");img.src=URL.createObjectURL(selectedFile);img.hidden=false;$("dropHint").hidden=true;});
+$("ratio").addEventListener("input",e=>$("ratioValue").textContent=Number(e.target.value).toFixed(2));
+$("resolution").addEventListener("input",e=>$("resolutionValue").textContent=e.target.value);
+function setStatus(s){$("status").textContent=s;}
+$("connect").addEventListener("click",async()=>{space=$("spaceId").value.trim();if(!/^[\w.-]+\/[\w.-]+$/.test(space)){setStatus("Enter your Hugging Face Space ID as username/space-name.");return;}
+$("connect").disabled=true;setStatus("Connecting to "+space+" …");try{client=await Client.connect(space);setStatus("Connected to Gradio Space. Backend endpoint is ready.");$("generate").disabled=false;}catch(err){client=null;$("generate").disabled=true;setStatus("Connection failed: "+(err?.message||String(err)));}finally{$("connect").disabled=false;}});
+$("generate").addEventListener("click",async()=>{if(!selectedFile){setStatus("Choose an image first.");return;}if(!client){setStatus("Connect the GPU backend first.");return;}
+$("generate").disabled=true;$("connect").disabled=true;setStatus("Uploading image and waiting for GPU queue…");$("report").textContent="";
+try{const result=await client.predict("/generate_3d",[handle_file(selectedFile),$("removeBg").checked,Number($("ratio").value),Number($("resolution").value)]);
+const data=result.data||[];const previewData=data[0];const fileData=data[1];const report=data[2];const message=data[3]||"Generation finished.";
+const fileUrl=typeof fileData==="string"?fileData:(fileData?.url||fileData?.path||"");
+if(fileUrl){$("downloadLink").href=fileUrl;$("downloadLink").style.display="inline-block";}
+const modelUrl=typeof previewData==="string"?previewData:(previewData?.url||previewData?.path||fileUrl);
+if(modelUrl){$("preview").innerHTML="";const viewer=document.createElement("model-viewer");viewer.setAttribute("src",modelUrl);viewer.setAttribute("camera-controls","");viewer.setAttribute("auto-rotate","");viewer.setAttribute("ar","");$("preview").appendChild(viewer);}
+$("report").textContent=(typeof report==="string"?report:JSON.stringify(report,null,2))+"\n"+message;setStatus("Generation request completed. Check the preview and GLB download.");}
+catch(err){setStatus("Generation failed: "+(err?.message||String(err))+". Check the Space Logs and API endpoint.");}
+finally{$("generate").disabled=false;$("connect").disabled=false;}});
+</script></body></html>

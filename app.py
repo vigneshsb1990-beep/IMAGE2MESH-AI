@@ -1,5 +1,5 @@
-"""IMAGE2MESH AI — Gradio + TripoSR Space."""
-# Import spaces before torch/any CUDA-aware libraries.
+"""IMAGE2MESH AI — Gradio + TripoSR API backend."""
+# Import spaces before torch and other CUDA-aware libraries.
 import spaces
 
 import json
@@ -16,15 +16,12 @@ import torch
 import rembg
 from PIL import Image
 
-# TripoSR is a source repository (not a normal pip package). Fetch its source
-# into the Space container, then import its tsr package.
 TRIPOSR_DIR = Path(os.getenv("TRIPOSR_DIR", "/tmp/TripoSR"))
 if not (TRIPOSR_DIR / "tsr" / "system.py").exists():
     subprocess.run(
         ["git", "clone", "--depth", "1",
          "https://github.com/VAST-AI-Research/TripoSR.git", str(TRIPOSR_DIR)],
-        check=True,
-        timeout=300,
+        check=True, timeout=300,
     )
 sys.path.insert(0, str(TRIPOSR_DIR))
 
@@ -33,9 +30,7 @@ from tsr.utils import remove_background, resize_foreground, to_gradio_3d_orienta
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 MODEL = TSR.from_pretrained(
-    "stabilityai/TripoSR",
-    config_name="config.yaml",
-    weight_name="model.ckpt",
+    "stabilityai/TripoSR", config_name="config.yaml", weight_name="model.ckpt"
 )
 MODEL.renderer.set_chunk_size(8192)
 MODEL.to(DEVICE)
@@ -50,8 +45,8 @@ def backend_status():
         "app": "IMAGE2MESH AI",
         "model_loaded": MODEL is not None,
         "runtime_device": DEVICE,
-        "triposr_source": str(TRIPOSR_DIR),
-        "note": "A successful startup does not replace a real image-to-GLB inference test."
+        "gpu_available": torch.cuda.is_available(),
+        "note": "Run a real image test before treating the service as production-ready.",
     }
 
 
@@ -65,10 +60,11 @@ def preprocess_image(image, remove_bg, foreground_ratio):
         arr = np.asarray(image).astype(np.float32) / 255.0
         arr = arr[:, :, :3] * arr[:, :, 3:4] + (1.0 - arr[:, :, 3:4]) * 0.5
         image = Image.fromarray((arr * 255.0).astype(np.uint8))
-    elif image.mode == "RGBA":
+    else:
         arr = np.asarray(image).astype(np.float32) / 255.0
-        arr = arr[:, :, :3] * arr[:, :, 3:4] + (1.0 - arr[:, :, 3:4]) * 0.5
-        image = Image.fromarray((arr * 255.0).astype(np.uint8))
+        if arr.shape[-1] == 4:
+            arr = arr[:, :, :3] * arr[:, :, 3:4] + (1.0 - arr[:, :, 3:4]) * 0.5
+            image = Image.fromarray((arr * 255.0).astype(np.uint8))
     return image.convert("RGB")
 
 
@@ -80,18 +76,14 @@ def generate_3d(image, remove_bg, foreground_ratio, resolution):
         prepared = preprocess_image(image, remove_bg, foreground_ratio)
         with torch.inference_mode():
             scene_codes = MODEL([prepared], device=DEVICE)
-            meshes = MODEL.extract_mesh(
-                scene_codes, True, resolution=int(resolution)
-            )
+            meshes = MODEL.extract_mesh(scene_codes, True, resolution=int(resolution))
         if not meshes or len(meshes[0].vertices) == 0:
             raise RuntimeError("TripoSR returned an empty mesh.")
 
         mesh = to_gradio_3d_orientation(meshes[0])
-        handle = tempfile.NamedTemporaryFile(
-            suffix=".glb", prefix="image2mesh_", dir=OUTPUT_DIR, delete=False
-        )
-        output_path = Path(handle.name)
-        handle.close()
+        fd, filename = tempfile.mkstemp(suffix=".glb", prefix="image2mesh_", dir=OUTPUT_DIR)
+        os.close(fd)
+        output_path = Path(filename)
         mesh.export(str(output_path), file_type="glb")
         if not output_path.exists() or output_path.stat().st_size < 100:
             raise RuntimeError("GLB export failed or produced an empty file.")
@@ -115,9 +107,7 @@ def generate_3d(image, remove_bg, foreground_ratio, resolution):
 with gr.Blocks(title="IMAGE2MESH AI") as demo:
     gr.Markdown(
         "# IMAGE2MESH AI\n"
-        "Convert one reference image into a downloadable 3D GLB mesh with TripoSR.\n\n"
-        "**Note:** This version generates a mesh with vertex colors. "
-        "Humanoid rigging and animation are not included."
+        "Single-image TripoSR mesh reconstruction. GLB output; no humanoid rig or animation."
     )
     with gr.Row():
         with gr.Column():
@@ -134,11 +124,13 @@ with gr.Blocks(title="IMAGE2MESH AI") as demo:
             report = gr.Code(label="Mesh report", language="json")
             message = gr.Textbox(label="Result", interactive=False)
 
+    # Stable API names are used by the GitHub Pages frontend.
     run.click(
         fn=generate_3d,
         inputs=[source, remove_bg, ratio, resolution],
         outputs=[preview, download, report, message],
+        api_name="generate_3d",
     )
-    status_button.click(fn=backend_status, outputs=status)
+    status_button.click(fn=backend_status, outputs=status, api_name="backend_status")
 
 demo.queue(max_size=4).launch(server_name="0.0.0.0", server_port=7860)
