@@ -11,14 +11,17 @@ pinned: false
 
 # IMAGE2MESH AI
 
-Convert a single reference image into a downloadable 3D mesh (GLB) using TripoSR.
+Single-image 3D mesh reconstruction using the open-source TripoSR project.
 
-## Deployment notes
+## Space setup
 
-- This is a **Gradio Python application**, not a Static Space.
-- ZeroGPU hosting requires an eligible Hugging Face account and selecting **ZeroGPU** in the Space hardware settings.
-- This configuration selects the Gradio SDK and application entry point; it does **not** grant GPU access or select hardware automatically.
-- The current inference code and dependency set still need a successful Space build and real inference test before this project is considered operational.
-- TripoSR produces a reconstructed mesh. This starter project does not yet provide a production-ready humanoid rig, animation clips, or guaranteed embedded PBR textures.
+- SDK: Gradio
+- Python: 3.10.13
+- App entry point: `app.py`
+- For ZeroGPU, select ZeroGPU hardware in Space Settings when your account is eligible.
 
-See [DEPLOYMENT.md](DEPLOYMENT.md) for setup and troubleshooting.
+The app downloads the official TripoSR source repository into its container at startup. Model weights are fetched from `stabilityai/TripoSR` on first launch.
+
+## Current scope
+
+This starter creates a GLB mesh with vertex colors. It does not create a humanoid skeleton, skin weights, animation clips, or guaranteed PBR texture maps.
