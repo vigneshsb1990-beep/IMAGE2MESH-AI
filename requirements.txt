@@ -1,6 +1,6 @@
-# Hugging Face provides the ZeroGPU-compatible PyTorch runtime.
-# Do not pin torch here; ZeroGPU requires a supported platform build.
-gradio>=4.0
+# IMAGE2MESH AI — Hugging Face ZeroGPU dependencies
+# PyTorch is provided by the Hugging Face ZeroGPU runtime; do not pin torch here.
+gradio>=4.0,<6
 spaces>=0.30.0
 numpy<2
 Pillow==10.1.0
@@ -13,4 +13,3 @@ huggingface-hub
 imageio[ffmpeg]
 xatlas==0.0.9
 moderngl==5.10.0
-git+https://github.com/tatsy/torchmcubes.git
